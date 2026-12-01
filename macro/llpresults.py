@@ -709,6 +709,8 @@ class RootWriter:
 
 def mass_label(signal, mass):
     sp = "#tilde{g}" if signal.startswith("gogo") else ("#tilde{q}" if signal.startswith("sqsq") else "#tilde{S}")
+    if float(mass[1]) == 0:     # no N2 (split SUSY, gogoQQ: gluino -> q qbar N1)
+        return "m_{%s} = %s, m_{#tilde{#chi}^{0}_{1}} = %s GeV" % (sp, mass[0], mass[2])
     return "m_{%s} = %s, m_{#tilde{#chi}^{0}_{2}} = %s, m_{#tilde{#chi}^{0}_{1}} = %s GeV" % ((sp,) + tuple(mass))
 
 

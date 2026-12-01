@@ -2132,7 +2132,7 @@ def build_parser():
     r.add_argument("--target-grate", type=float, default=None, help="single BR point: photon rate to reweight to")
     r.add_argument("--source-zrate", type=float, default=None, help="Z rate the signal was generated with (default: YAML, else 0.5)")
     r.add_argument("--source-grate", type=float, default=None, help="photon rate the signal was generated with (default: YAML, else 0.5)")
-    r.add_argument("-s", "--signal", choices=["gogoGZ", "gogoHH", "sqsqG"], default="gogoGZ")
+    r.add_argument("-s", "--signal", choices=["gogoGZ", "gogoHH", "gogoQQ", "sqsqG"], default="gogoGZ")
     r.add_argument("-j", "--jobs", type=int, default=1,
                    help="parallel workers (bf.py; signal points at a time for limits, significance and fitdiag)")
     r.add_argument("--name", default=None, help="run name (default: fitname); the run goes into runs/<name>")
@@ -2235,7 +2235,7 @@ def build_parser():
     co = sub.add_parser("collect", help="collect Combine results from an existing datacard directory")
     co.add_argument("directory", help="a datacards_.../ directory already run through `combine`")
     co.add_argument("--goal", choices=["limits", "significance"], required=True)
-    co.add_argument("-s", "--signal", choices=["gogoGZ", "gogoHH", "sqsqG"], default="gogoGZ", help="--goal limits only")
+    co.add_argument("-s", "--signal", choices=["gogoGZ", "gogoHH", "gogoQQ", "sqsqG"], default="gogoGZ", help="--goal limits only")
     co.add_argument("-j", "--jobs", type=int, default=1,
                     help="--goal limits: signal dirs whose AsymptoticLimits run at a time")
     co.add_argument("-o", "--out", default=None,
@@ -2274,7 +2274,7 @@ def build_parser():
     ef.add_argument("-o", "--out-dir", default="lifetimeEff", help="output directory (default: lifetimeEff)")
     ef.add_argument("-m", "--mass-point", nargs=3, type=int, action="append", metavar=("mGo", "mN2", "mN1"),
                     help="only this mass point; repeatable (default: every mass point in the JSONs)")
-    ef.add_argument("-s", "--signal", choices=["gogoGZ", "gogoHH", "sqsqG"], default=None,
+    ef.add_argument("-s", "--signal", choices=["gogoGZ", "gogoHH", "gogoQQ", "sqsqG"], default=None,
                     help="only this signal process (default: all)")
     ef.add_argument("--text", default=None, help="extra text on the plots")
     ef.add_argument("--plan", action="store_true", help="print the commands, run nothing")

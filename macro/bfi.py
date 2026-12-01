@@ -169,9 +169,20 @@ def n2ctau_token(tok):
     return val if "p" not in val else ctau_to_tag(float(val.replace("p", ".")))
 
 
+# Split SUSY (central splitSUSY samples, skim names from skim_submit.py): long-lived gluino -> q qbar N1, no N2.
+# splitSUSY_M2000_100_ctau-10cm_2018__... -> gogoQQ_2000_0_100_10; the ctau token is already in cm.
+# Python pipeline only: BFTool::GetSignalTokens (BFI.x) does not know these names.
+SPLITSUSY_NAME_RE = re.compile(r"(?:^|_)splitSUSY_M(\d+)_(\d+)_ctau-(\d+(?:p\d+)?)cm(?=_|$)")
+
+
 def get_signal_tokens(path):
-    """Port of BFTool::GetSignalTokens: file name -> mode_mGl_mN2_mN1_ctau."""
+    """Port of BFTool::GetSignalTokens: file name -> mode_mGl_mN2_mN1_ctau (plus splitSUSY names, see above)."""
     sig = path.split("/")[-1]
+    m = SPLITSUSY_NAME_RE.search(sig)
+    if m:
+        mgo, mn1, val = m.groups()
+        ctau = val if "p" not in val else ctau_to_tag(float(val.replace("p", ".")))
+        return "_".join(("gogoQQ", mgo, "0", mn1, ctau))
     mode, mgo, mn2, mn1, ctau = "x", "0", "0", "0", "10"
     for tok in sig.split("_"):
         if tok in ("gogoGZ", "gogoG", "gogoZ", "sqsqG"):
@@ -1670,9 +1681,10 @@ def valid_signal_keys(inputs, scache):
     return [k for k, (u, _) in inputs.sig_units.items() if scache.entry(u.files[0])["valid"]]
 
 
-# Signal modes without a Z/photon decay (T5HH: N2 -> H N1).  Their events carry none of Evt_isZZ/GZ/GG, which the
-# Z/photon BR table weights 0, so they take a unit decay weight instead and refuse a BR reweighting.
-NO_DECAY_BR_MODES = ("gogoHH",)
+# Signal modes without a Z/photon decay (T5HH: N2 -> H N1; split SUSY: gluino -> q qbar N1).  Their events carry
+# none of Evt_isZZ/GZ/GG, which the Z/photon BR table weights 0, so they take a unit decay weight instead and refuse
+# a BR reweighting.
+NO_DECAY_BR_MODES = ("gogoHH", "gogoQQ")
 UNIT_DECAY_WEIGHTS = np.ones(4)
 
 

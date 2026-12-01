@@ -68,7 +68,7 @@ COLORS = {
 FALLBACK_COLORS = ["tab:blue", "tab:orange", "tab:red", "tab:brown", "tab:cyan", "tab:gray", "goldenrod", "navy",
                    "teal", "salmon"]
 
-SIGNAL_MODES = ("gogoGZ", "gogoHH", "gogoG", "gogoZ", "sqsqG", "sqsqZ", "sqsqGZ")
+SIGNAL_MODES = ("gogoGZ", "gogoHH", "gogoQQ", "gogoG", "gogoZ", "sqsqG", "sqsqZ", "sqsqGZ")
 # bin / process suffixes of a run or year split (bfi.RUNYR_MAP)
 SPLIT_TOKENS = {"Run2", "Run3", "16", "17", "18", "22", "23", "24", "25", "26"}
 NORM_SUFFIX = ".signorm.json"

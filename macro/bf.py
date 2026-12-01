@@ -108,7 +108,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-SIGKEYS = ["gogoZ", "gogoG", "gogoGZ", "gogoHH", "sqsqZ", "sqsqG", "sqsqGZ"]
+SIGKEYS = ["gogoZ", "gogoG", "gogoGZ", "gogoHH", "gogoQQ", "sqsqZ", "sqsqG", "sqsqGZ"]
 DATAKEYS = ["data"]     # aggregate data key (BFI sums every data era in a bin into it); exact match
 DATA_ERA_PREFIXES = ("MET", "JetMET", "DisplacedJet")   # per-era keys BFI writes next to it; never a bkg process
 BKG_PROC = "bkg"
