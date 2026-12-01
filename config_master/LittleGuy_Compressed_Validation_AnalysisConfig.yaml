@@ -155,6 +155,12 @@ b30p: &b30p
 # Bins
 ##############################################################################
 
+vetoTruePhotonSR: &vetoTruePhotonSR
+  # explicit vetoes of the real photon SR flags (LittleGuy_Compressed_FullRegions_AnalysisConfig.yaml):
+  # a validation-band photon does not exclude a real-SR photon elsewhere in the event
+  - "(!passNPhoEq2SelectionCompPromptTightIsoSR)"
+  - "(!passNPhoGe1SelectionLateNotBHTightIsoSR)"
+
 bins:
 
   # ── Ch 1: Inclusive SV + Delayed Photon, shape transfer (anchor CR -> SR) —
@@ -349,6 +355,7 @@ bins:
       - *b00
       - *noSV
       - *geq1PhoBHEarly
+      - *vetoTruePhotonSR
 
   DelPho_BHLateCR00:
     cuts:
@@ -358,6 +365,7 @@ bins:
       - *b00
       - *noSV
       - *geq1PhoBHLate
+      - *vetoTruePhotonSR
 
   DelPho_NotBHEarlyCR00:
     cuts:
@@ -367,6 +375,7 @@ bins:
       - *b00
       - *noSV
       - *geq1PhoNotBHEarly
+      - *vetoTruePhotonSR
 
   DelPho_NotBHLateSR00:
     cuts:
@@ -376,6 +385,7 @@ bins:
       - *b00
       - *noSV
       - *geq1PhoNotBHLate
+      - *vetoTruePhotonSR
 
   DelPho_MedIsoEarlyCR00:
     cuts:
@@ -385,6 +395,7 @@ bins:
       - *b00
       - *noSV
       - *geq1PhoMedIsoEarly
+      - *vetoTruePhotonSR
 
   DelPho_MedIsoLateCR00:
     cuts:
@@ -394,6 +405,7 @@ bins:
       - *b00
       - *noSV
       - *geq1PhoMedIsoLate
+      - *vetoTruePhotonSR
 
   DelPho_TightIsoEarlyCR00:
     cuts:
@@ -403,6 +415,7 @@ bins:
       - *b00
       - *noSV
       - *geq1PhoTightIsoEarly
+      - *vetoTruePhotonSR
 
   DelPho_BHEarlyCR10:
     cuts:
@@ -412,6 +425,7 @@ bins:
       - *b10
       - *noSV
       - *geq1PhoBHEarly
+      - *vetoTruePhotonSR
 
   DelPho_BHLateCR10:
     cuts:
@@ -421,6 +435,7 @@ bins:
       - *b10
       - *noSV
       - *geq1PhoBHLate
+      - *vetoTruePhotonSR
 
   DelPho_NotBHEarlyCR10:
     cuts:
@@ -430,6 +445,7 @@ bins:
       - *b10
       - *noSV
       - *geq1PhoNotBHEarly
+      - *vetoTruePhotonSR
 
   DelPho_NotBHLateSR10:
     cuts:
@@ -439,6 +455,7 @@ bins:
       - *b10
       - *noSV
       - *geq1PhoNotBHLate
+      - *vetoTruePhotonSR
 
   DelPho_MedIsoEarlyCR10:
     cuts:
@@ -448,6 +465,7 @@ bins:
       - *b10
       - *noSV
       - *geq1PhoMedIsoEarly
+      - *vetoTruePhotonSR
 
   DelPho_MedIsoLateCR10:
     cuts:
@@ -457,6 +475,7 @@ bins:
       - *b10
       - *noSV
       - *geq1PhoMedIsoLate
+      - *vetoTruePhotonSR
 
   DelPho_TightIsoEarlyCR10:
     cuts:
@@ -466,6 +485,7 @@ bins:
       - *b10
       - *noSV
       - *geq1PhoTightIsoEarly
+      - *vetoTruePhotonSR
 
   DelPho_BHEarlyCR20:
     cuts:
@@ -475,6 +495,7 @@ bins:
       - *b20
       - *noSV
       - *geq1PhoBHEarly
+      - *vetoTruePhotonSR
 
   DelPho_BHLateCR20:
     cuts:
@@ -484,6 +505,7 @@ bins:
       - *b20
       - *noSV
       - *geq1PhoBHLate
+      - *vetoTruePhotonSR
 
   DelPho_NotBHEarlyCR20:
     cuts:
@@ -493,6 +515,7 @@ bins:
       - *b20
       - *noSV
       - *geq1PhoNotBHEarly
+      - *vetoTruePhotonSR
 
   DelPho_NotBHLateSR20:
     cuts:
@@ -502,6 +525,7 @@ bins:
       - *b20
       - *noSV
       - *geq1PhoNotBHLate
+      - *vetoTruePhotonSR
 
   DelPho_MedIsoEarlyCR20:
     cuts:
@@ -511,6 +535,7 @@ bins:
       - *b20
       - *noSV
       - *geq1PhoMedIsoEarly
+      - *vetoTruePhotonSR
 
   DelPho_MedIsoLateCR20:
     cuts:
@@ -520,6 +545,7 @@ bins:
       - *b20
       - *noSV
       - *geq1PhoMedIsoLate
+      - *vetoTruePhotonSR
 
   DelPho_TightIsoEarlyCR20:
     cuts:
@@ -529,6 +555,7 @@ bins:
       - *b20
       - *noSV
       - *geq1PhoTightIsoEarly
+      - *vetoTruePhotonSR
 
   # \u2500\u2500 Ch 4: Delayed Photon + 0 SV \u2014
   Eq2Pho_MedIsoCR00:
@@ -542,6 +569,7 @@ bins:
       - *phoCR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
       
   Eq2Pho_MedIsoCR10:
     cuts:
@@ -554,6 +582,7 @@ bins:
       - *phoCR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
       
   Eq2Pho_MedIsoCR20:
     cuts:
@@ -566,6 +595,7 @@ bins:
       - *phoCR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
       
   Eq2Pho_MedIsoCR30:
     cuts:
@@ -578,6 +608,7 @@ bins:
       - *phoCR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
 
   Eq2Pho_TightIsoCR00:
     cuts:
@@ -590,6 +621,7 @@ bins:
       - *phoSR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
       
   Eq2Pho_TightIsoSR10:
     cuts:
@@ -602,6 +634,7 @@ bins:
       - *phoSR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
       
   Eq2Pho_TightIsoSR20:
     cuts:
@@ -614,6 +647,7 @@ bins:
       - *phoSR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
 
   Eq2Pho_TightIsoSR30:
     cuts:
@@ -626,6 +660,7 @@ bins:
       - *phoSR_eq2prompt
       - *noBHPhotons
       - *noNonPromptPhotons
+      - *vetoTruePhotonSR
 regions:
   Ch5SVonly_AnchorCR:
       - *baseline_cuts

@@ -81,7 +81,8 @@ def ReadLimitsBRs(inputfiles):
     br_dict = {}
     for file in inputfiles:
         br_key = Path(file).stem
-        br_key = br_key[:br_key.find("_gogoGZ")]
+        msig = re.search(r"_(gogo|sqsq)[A-Z]+", br_key)
+        br_key = br_key[:msig.start()] if msig else br_key
         br_key = br_key.split("_")[-1] 
         m = re.fullmatch(r'Z(\d+)G(\d+)', br_key)
         if m:

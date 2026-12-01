@@ -190,6 +190,13 @@ geq1LateSignalPhotons: &geq1LateSignalPhotons
   #- "((nBaseLinePhotons == 1 && (baseLinePhoton_WTimeSig[0] > 2.5 && baseLinePhoton_beamHaloCNNScore[0] < 0.185)) || (nBaseLinePhotons == 2 && ( baseLinePhoton_WTimeSig[0] > 2.5 && baseLinePhoton_beamHaloCNNScore[0] < 0.185) || ( baseLinePhoton_WTimeSig[1] > 2.5 && baseLinePhoton_beamHaloCNNScore[1] < 0.185)) )"
 
 
+vetoTruePhotonSR: &vetoTruePhotonSR
+  # explicit vetoes of the real photon SR flags (BigGuy_NonCompressed_FullRegions_AnalysisConfig.yaml):
+  # a validation-band photon does not exclude a real-SR photon elsewhere in the event
+  - "(!passNPhoEq1SelectionPromptTightIsoSR)"
+  - "(!passNPhoEq2SelectionPromptTightIsoSR)"
+  - "(!passNPhoGe1SelectionLateNotBHTightIsoSR)"
+
 bins:
   # ==== Ch1: Ge1Lep anchor (CR, dxySig < 200) ====
   Ch1CRGeLep100:
@@ -342,6 +349,7 @@ bins:
       - *noSV
       - *Ch5CRgeq1PhoBHEarly
       - *DelayedBin00
+      - *vetoTruePhotonSR
   Ch5CRgeq1PhoBHEarly10:
     cuts:
       - *baseline_cuts
@@ -350,6 +358,7 @@ bins:
       - *noSV
       - *Ch5CRgeq1PhoBHEarly
       - *DelayedBin10
+      - *vetoTruePhotonSR
   Ch5CRgeq1PhoBHEarly01:
     cuts:
       - *baseline_cuts
@@ -358,6 +367,7 @@ bins:
       - *noSV
       - *Ch5CRgeq1PhoBHEarly
       - *DelayedBin01
+      - *vetoTruePhotonSR
   Ch5CRgeq1PhoBHEarly11:
     cuts:
       - *baseline_cuts
@@ -366,6 +376,7 @@ bins:
       - *noSV
       - *Ch5CRgeq1PhoBHEarly
       - *DelayedBin11
+      - *vetoTruePhotonSR
   # ==== Ch6: Ge1 Photon Late BH CR ====
   Ch6CRgeq1PhoBHLate00:
     cuts:
@@ -375,6 +386,7 @@ bins:
       - *noSV
       - *Ch6CRgeq1PhoBHLate
       - *DelayedBin00
+      - *vetoTruePhotonSR
   Ch6CRgeq1PhoBHLate10:
     cuts:
       - *baseline_cuts
@@ -383,6 +395,7 @@ bins:
       - *noSV
       - *Ch6CRgeq1PhoBHLate
       - *DelayedBin10
+      - *vetoTruePhotonSR
   Ch6CRgeq1PhoBHLate01:
     cuts:
       - *baseline_cuts
@@ -391,6 +404,7 @@ bins:
       - *noSV
       - *Ch6CRgeq1PhoBHLate
       - *DelayedBin01
+      - *vetoTruePhotonSR
   Ch6CRgeq1PhoBHLate11:
     cuts:
       - *baseline_cuts
@@ -399,6 +413,7 @@ bins:
       - *noSV
       - *Ch6CRgeq1PhoBHLate
       - *DelayedBin11
+      - *vetoTruePhotonSR
   # ==== Ch7: Ge1 Photon Early !BH CR ====
   Ch7CRgeq1PhoNotBHEarly00:
     cuts:
@@ -408,6 +423,7 @@ bins:
       - *noSV
       - *Ch7CRgeq1PhoNotBHEarly
       - *DelayedBin00
+      - *vetoTruePhotonSR
   Ch7CRgeq1PhoNotBHEarly10:
     cuts:
       - *baseline_cuts
@@ -416,6 +432,7 @@ bins:
       - *noSV
       - *Ch7CRgeq1PhoNotBHEarly
       - *DelayedBin10
+      - *vetoTruePhotonSR
   Ch7CRgeq1PhoNotBHEarly01:
     cuts:
       - *baseline_cuts
@@ -424,6 +441,7 @@ bins:
       - *noSV
       - *Ch7CRgeq1PhoNotBHEarly
       - *DelayedBin01
+      - *vetoTruePhotonSR
   Ch7CRgeq1PhoNotBHEarly11:
     cuts:
       - *baseline_cuts
@@ -432,6 +450,7 @@ bins:
       - *noSV
       - *Ch7CRgeq1PhoNotBHEarly
       - *DelayedBin11
+      - *vetoTruePhotonSR
   # ==== Ch8: Ge1 Photon Late !BH SR ====
   Ch8SRgeq1PhoNotBHLateTightIso00:
     cuts:
@@ -441,6 +460,7 @@ bins:
       - *noSV
       - *Ch8SRgeq1PhoNotBHLate
       - *DelayedBin00
+      - *vetoTruePhotonSR
   Ch8SRgeq1PhoNotBHLateTightIso10:
     cuts:
       - *baseline_cuts
@@ -449,6 +469,7 @@ bins:
       - *noSV
       - *Ch8SRgeq1PhoNotBHLate
       - *DelayedBin10
+      - *vetoTruePhotonSR
   Ch8SRgeq1PhoNotBHLateTightIso01:
     cuts:
       - *baseline_cuts
@@ -457,6 +478,7 @@ bins:
       - *noSV
       - *Ch8SRgeq1PhoNotBHLate
       - *DelayedBin01
+      - *vetoTruePhotonSR
   Ch8SRgeq1PhoNotBHLateTightIso11:
     cuts:
       - *baseline_cuts
@@ -465,6 +487,7 @@ bins:
       - *noSV
       - *Ch8SRgeq1PhoNotBHLate
       - *DelayedBin11
+      - *vetoTruePhotonSR
   # ==== Ch9: Eq1 Photon Prompt CR ====
   Ch9CReq1PhoMedIsoPrompt00:
     cuts:
@@ -477,6 +500,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch9CReq1PhoMedIsoPrompt
       - *eq1b00
+      - *vetoTruePhotonSR
   Ch9CReq1PhoMedIsoPrompt10:
     cuts:
       - *baseline_cuts
@@ -488,6 +512,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch9CReq1PhoMedIsoPrompt
       - *eq1b10
+      - *vetoTruePhotonSR
   Ch9CReq1PhoMedIsoPrompt01:
     cuts:
       - *baseline_cuts
@@ -499,6 +524,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch9CReq1PhoMedIsoPrompt
       - *eq1b01
+      - *vetoTruePhotonSR
   Ch9CReq1PhoMedIsoPrompt02:
     cuts:
       - *baseline_cuts
@@ -510,6 +536,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch9CReq1PhoMedIsoPrompt
       - *eq1b02
+      - *vetoTruePhotonSR
   Ch9CReq1PhoMedIsoPrompt11:
     cuts:
       - *baseline_cuts
@@ -521,6 +548,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch9CReq1PhoMedIsoPrompt
       - *eq1b11
+      - *vetoTruePhotonSR
   Ch9CReq1PhoMedIsoPrompt12:
     cuts:
       - *baseline_cuts
@@ -532,6 +560,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch9CReq1PhoMedIsoPrompt
       - *eq1b12
+      - *vetoTruePhotonSR
   Ch10CReq1PhoTightIsoPrompt00:
     cuts:
       - *baseline_cuts
@@ -543,6 +572,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch10SReq1PhoTightIsoPrompt
       - *eq1b00
+      - *vetoTruePhotonSR
   Ch10SReq1PhoTightIsoPrompt10:
     cuts:
       - *baseline_cuts
@@ -554,6 +584,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch10SReq1PhoTightIsoPrompt
       - *eq1b10
+      - *vetoTruePhotonSR
   Ch10SReq1PhoTightIsoPrompt01:
     cuts:
       - *baseline_cuts
@@ -565,6 +596,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch10SReq1PhoTightIsoPrompt
       - *eq1b01
+      - *vetoTruePhotonSR
   Ch10SReq1PhoTightIsoPrompt02:
      cuts:
        - *baseline_cuts
@@ -576,6 +608,7 @@ bins:
        - *noNonPromptPhotons
        - *Ch10SReq1PhoTightIsoPrompt
        - *eq1b02
+       - *vetoTruePhotonSR
   Ch10SReq1PhoTightIsoPrompt12:
     cuts:
       - *baseline_cuts
@@ -587,6 +620,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch10SReq1PhoTightIsoPrompt
       - *eq1b12
+      - *vetoTruePhotonSR
   Ch10SReq1PhoTightIsoPrompt11:
     cuts:
       - *baseline_cuts
@@ -598,6 +632,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch10SReq1PhoTightIsoPrompt
       - *eq1b11
+      - *vetoTruePhotonSR
   Ch11CReq2PhoMedIsoPrompt00:
      cuts:
        - *baseline_cuts
@@ -608,6 +643,7 @@ bins:
        - *noNonPromptPhotons
        - *Ch11CReq2PhoMedIsoPrompt
        - *eq2b00
+       - *vetoTruePhotonSR
   Ch11CReq2PhoMedIsoPrompt10:
     cuts:
       - *baseline_cuts
@@ -618,6 +654,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch11CReq2PhoMedIsoPrompt
       - *eq2b10
+      - *vetoTruePhotonSR
   Ch11CReq2PhoMedIsoPrompt01:
     cuts:
       - *baseline_cuts
@@ -628,6 +665,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch11CReq2PhoMedIsoPrompt
       - *eq2b01
+      - *vetoTruePhotonSR
   Ch11CReq2PhoMedIsoPrompt11:
     cuts:
       - *baseline_cuts
@@ -638,6 +676,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch11CReq2PhoMedIsoPrompt
       - *eq2b11
+      - *vetoTruePhotonSR
   Ch12CReq2PhoTightIsoPrompt00:
     cuts:
       - *baseline_cuts
@@ -648,6 +687,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch12SReq2PhoTightIsoPrompt
       - *eq2b00
+      - *vetoTruePhotonSR
   Ch12SReq2PhoTightIsoPrompt10:
     cuts:
       - *baseline_cuts
@@ -658,6 +698,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch12SReq2PhoTightIsoPrompt
       - *eq2b10
+      - *vetoTruePhotonSR
   Ch12SReq2PhoTightIsoPrompt01:
     cuts:
       - *baseline_cuts
@@ -668,6 +709,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch12SReq2PhoTightIsoPrompt
       - *eq2b01
+      - *vetoTruePhotonSR
   Ch12SReq2PhoTightIsoPrompt11:
     cuts:
       - *baseline_cuts
@@ -678,6 +720,7 @@ bins:
       - *noNonPromptPhotons
       - *Ch12SReq2PhoTightIsoPrompt
       - *eq2b11
+      - *vetoTruePhotonSR
   # ==== Ch13: Ge1 SV had Photon Early BH CR ====
   Ch13CRgeq1SVLowDxygeq1PhoNotBHLate00:
     cuts:
@@ -721,6 +764,7 @@ bins:
       - *noSV
       - *Ch15CRgeq1PhoMedIsoEarly
       - *DelayedBin00
+      - *vetoTruePhotonSR
   Ch15CRgeq1PhoMedIsoEarly10:
     cuts:
       - *baseline_cuts
@@ -729,6 +773,7 @@ bins:
       - *noSV
       - *Ch15CRgeq1PhoMedIsoEarly
       - *DelayedBin10
+      - *vetoTruePhotonSR
   Ch15CRgeq1PhoMedIsoEarly01:
     cuts:
       - *baseline_cuts
@@ -737,6 +782,7 @@ bins:
       - *noSV
       - *Ch15CRgeq1PhoMedIsoEarly
       - *DelayedBin01
+      - *vetoTruePhotonSR
   Ch15CRgeq1PhoMedIsoEarly11:
     cuts:
       - *baseline_cuts
@@ -745,6 +791,7 @@ bins:
       - *noSV
       - *Ch15CRgeq1PhoMedIsoEarly
       - *DelayedBin11
+      - *vetoTruePhotonSR
   # ==== Ch16: Ge1 Photon Late MedIso CR ====
   Ch16CRgeq1PhoMedIsoLate00:
     cuts:
@@ -754,6 +801,7 @@ bins:
       - *noSV
       - *Ch16CRgeq1PhoMedIsoLate
       - *DelayedBin00
+      - *vetoTruePhotonSR
   Ch16CRgeq1PhoMedIsoLate10:
     cuts:
       - *baseline_cuts
@@ -762,6 +810,7 @@ bins:
       - *noSV
       - *Ch16CRgeq1PhoMedIsoLate
       - *DelayedBin10
+      - *vetoTruePhotonSR
   Ch16CRgeq1PhoMedIsoLate01:
     cuts:
       - *baseline_cuts
@@ -770,6 +819,7 @@ bins:
       - *noSV
       - *Ch16CRgeq1PhoMedIsoLate
       - *DelayedBin01
+      - *vetoTruePhotonSR
   Ch16CRgeq1PhoMedIsoLate11:
     cuts:
       - *baseline_cuts
@@ -778,6 +828,7 @@ bins:
       - *noSV
       - *Ch16CRgeq1PhoMedIsoLate
       - *DelayedBin11
+      - *vetoTruePhotonSR
   # ==== Ch17: Ge1 Photon Early TightIso CR ====
   Ch17CRgeq1PhoTightIsoEarly00:
     cuts:
@@ -787,6 +838,7 @@ bins:
       - *noSV
       - *Ch17CRgeq1PhoTightIsoEarly
       - *DelayedBin00
+      - *vetoTruePhotonSR
   Ch17CRgeq1PhoTightIsoEarly10:
     cuts:
       - *baseline_cuts
@@ -795,6 +847,7 @@ bins:
       - *noSV
       - *Ch17CRgeq1PhoTightIsoEarly
       - *DelayedBin10
+      - *vetoTruePhotonSR
   Ch17CRgeq1PhoTightIsoEarly01:
     cuts:
       - *baseline_cuts
@@ -803,6 +856,7 @@ bins:
       - *noSV
       - *Ch17CRgeq1PhoTightIsoEarly
       - *DelayedBin01
+      - *vetoTruePhotonSR
   Ch17CRgeq1PhoTightIsoEarly11:
     cuts:
       - *baseline_cuts
@@ -811,6 +865,7 @@ bins:
       - *noSV
       - *Ch17CRgeq1PhoTightIsoEarly
       - *DelayedBin11
+      - *vetoTruePhotonSR
 
 
 
