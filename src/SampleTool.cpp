@@ -5,236 +5,188 @@
 SampleTool::SampleTool(){
 
 
-	string pathPrefix = "root://cmseos.fnal.gov//store/user/lpcsusylep/malazaro/KUCMSSkims/skims_v52/";
+  // ==== skims_v55: signals (2018 -> Run 2, 2022 -> Run 3) and MET/JetMET data ====
+  // Keys: <model><Compressed|HighDM>[Fast]_<yy>; the year after the last underscore sets the run.
+  std::string pathPrefix = "root://cmseos.fnal.gov//store/group/lpcsusylep/malazaro/KUCMSSkims/skims_v55/";
+  MasterDict["T5ZgCompressed_18"] = {pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-0p1cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-20cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-300cm_2018__SVHPM100_FullMini_v38__rjrskim.root"};
+  MasterDict["T5ZgCompressedFast_18"] = {pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-0p1cm_2018__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-20cm_2018__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-300cm_2018__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root"};
+  MasterDict["T5HHCompressed_18"] = {pathPrefix+"T5HH_mGo-1800_mN2-1750_mN1-1700_N2ctau-0p1cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-1800_mN2-1750_mN1-1700_N2ctau-20cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-1800_mN2-1750_mN1-1700_N2ctau-300cm_2018__SVHPM100_FullMini_v38__rjrskim.root"};
+  MasterDict["T5ZgCompressed_22"] = {pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-0p1cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-20cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-300cm_2022__SVHPM100_FullMini_v38__rjrskim.root"};
+  MasterDict["T5ZgCompressedFast_22"] = {pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-0p1cm_2022__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-20cm_2022__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-1800_mN2-1750_mN1-1700_N2ctau-300cm_2022__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root"};
+  MasterDict["T5HHCompressed_22"] = {pathPrefix+"T5HH_mGo-1800_mN2-1750_mN1-1700_N2ctau-0p1cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-1800_mN2-1750_mN1-1700_N2ctau-20cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-1800_mN2-1750_mN1-1700_N2ctau-300cm_2022__SVHPM100_FullMini_v38__rjrskim.root"};
 
-	MasterDict["gogoGZ"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root"};
+  MasterDict["T5ZgHighDM_18"] = {pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-0p1cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-20cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-300cm_2018__SVHPM100_FullMini_v38__rjrskim.root"};
+  MasterDict["T5ZgHighDMFast_18"] = {pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-0p1cm_2018__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-20cm_2018__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-300cm_2018__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root"};
+  MasterDict["T5HHHighDM_18"] = {pathPrefix+"T5HH_mGo-2300_mN2-1200_mN1-1000_N2ctau-0p1cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-2300_mN2-1200_mN1-1000_N2ctau-20cm_2018__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-2300_mN2-1200_mN1-1000_N2ctau-300cm_2018__SVHPM100_FullMini_v38__rjrskim.root"};
+  MasterDict["T5ZgHighDM_22"] = {pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-0p1cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-20cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-300cm_2022__SVHPM100_FullMini_v38__rjrskim.root"};
+  MasterDict["T5ZgHighDMFast_22"] = {pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-0p1cm_2022__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-20cm_2022__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root",
+        pathPrefix+"T5Zg_mGo-2300_mN2-1200_mN1-1000_N2ctau-300cm_2022__SVHPM100_FastMini_SxyScaleNominal_v38__rjrskim.root"};
+  MasterDict["T5HHHighDM_22"] = {pathPrefix+"T5HH_mGo-2300_mN2-1200_mN1-1000_N2ctau-0p1cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-2300_mN2-1200_mN1-1000_N2ctau-20cm_2022__SVHPM100_FullMini_v38__rjrskim.root",
+        pathPrefix+"T5HH_mGo-2300_mN2-1200_mN1-1000_N2ctau-300cm_2022__SVHPM100_FullMini_v38__rjrskim.root"};
 
-	MasterDict["gogoGZ10"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root"};
-	MasterDict["gogoGZ10_18"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root"};
-	MasterDict["gogoGZ10_22"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root"};
-	MasterDict["gogoGZ10_23"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_FullMini_v37__llpCombineSkim.root"};
+	MasterDict["MET16"] = {pathPrefix+"MET_Run2016B-ver1_HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016B-ver2_HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016C-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016D-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016E-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016F-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016F-UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016G-UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2016H-UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__rjrskim.root"};
 
-	MasterDict["gogoGZ50"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p5__SVHPM100_FullMini_v37__llpCombineSkim.root"};
+	MasterDict["MET17"] = {pathPrefix+"MET_Run2017B-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2017C-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2017D-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2017E-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2017F-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__rjrskim.root"};
 
+	MasterDict["MET18"] = {pathPrefix+"MET_Run2018A-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2018B-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2018C-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__rjrskim.root",
+	                       pathPrefix+"MET_Run2018D-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__rjrskim.root"};
 
-	MasterDict["gogoGZFAST"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root"};
+	MasterDict["MET22"] = {pathPrefix+"JetMET_Run2022C-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET_Run2022D-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET_Run2022E-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET_Run2022F-19Dec2023-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET_Run2022G-19Dec2023-v1__SVHPM100_v34__rjrskim.root"};
 
-	MasterDict["gogoGZFAST10"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root"};
-
-	MasterDict["gogoGZFAST50"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root",
-                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p5__SVHPM100_Fast1_SxyScaleNominal_v37__llpCombineSkim.root"};
+	MasterDict["MET23"] = {pathPrefix+"PixSeedFix_JetMET0_Run2023B-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"PixSeedFix_JetMET0_Run2023C-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"PixSeedFix_JetMET0_Run2023D-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"PixSeedFix_JetMET1_Run2023B-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"PixSeedFix_JetMET1_Run2023C-19Dec2023-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"PixSeedFix_JetMET1_Run2023D-19Dec2023-v1__SVHPM100_v34__rjrskim.root"};
 	
-	MasterDict["MET16"] = {pathPrefix+"MET_Run2016B-ver1_HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-                	       pathPrefix+"MET_Run2016B-ver2_HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2016C-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2016D-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2016E-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2016F-HIPM_UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2016F-UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2016G-UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2016H-UL2016_MiniAODv2-v2__SVHPM100_MiniAODv2_v34__llpCombineSkim.root"};
+	MasterDict["MET24"] = {pathPrefix+"JetMET0_Run2024C-MINIv6NANOv15-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2024D-MINIv6NANOv15-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2024E-MINIv6NANOv15-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2024F-MINIv6NANOv15-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2024G-MINIv6NANOv15-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2024H-MINIv6NANOv15-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2024I-MINIv6NANOv15-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2024I-MINIv6NANOv15_v2-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024C-MINIv6NANOv15-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024D-MINIv6NANOv15-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024E-MINIv6NANOv15-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024F-MINIv6NANOv15-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024G-MINIv6NANOv15-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024H-MINIv6NANOv15-v2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024I-MINIv6NANOv15-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2024I-MINIv6NANOv15_v2-v2__SVHPM100_v34__rjrskim.root"};
 
-	MasterDict["MET17"] = {pathPrefix+"MET_Run2017B-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-	                       pathPrefix+"MET_Run2017C-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2017D-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2017E-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2017F-UL2017_MiniAODv2-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root"};
+	MasterDict["MET25"] = {pathPrefix+"JetMET0_Run2025D-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2025D-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2025E-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2025F-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2025Fv2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2025G-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025Cv1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025Cv2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025E__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025Fv1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025Fv2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET1_Run2025Cv1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET1_Run2025Cv2__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_recovery_JetMET0_Run2025G__SVHPM100_v34__rjrskim.root"};
 
-	MasterDict["MET18"] = {pathPrefix+"MET_Run2018A-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-	                       pathPrefix+"MET_Run2018B-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2018C-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root",
-			       pathPrefix+"MET_Run2018D-UL2018_MiniAODv2_GT36-v1__SVHPM100_MiniAODv2_v34__llpCombineSkim.root"};
+	MasterDict["MET26"] = {pathPrefix+"JetMET0_Run2026B-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET0_Run2026D-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2026B-PromptReco-v1__SVHPM100_v34__rjrskim.root",
+	                       pathPrefix+"JetMET1_Run2026D-PromptReco-v1__SVHPM100_v34__rjrskim.root"};
 
-	
-	MasterDict["MET22"] = {pathPrefix+"JetMET_Run2022C-19Dec2023-v1__SVHPM100_v34__llpCombineSkim.root",
-                               pathPrefix+"JetMET_Run2022D-19Dec2023-v1__SVHPM100_v34__llpCombineSkim.root",
-                               pathPrefix+"JetMET_Run2022E-19Dec2023-v1__SVHPM100_v34__llpCombineSkim.root",
-                               pathPrefix+"JetMET_Run2022F-19Dec2023-v2__SVHPM100_v34__llpCombineSkim.root",
-                               pathPrefix+"JetMET_Run2022G-19Dec2023-v1__SVHPM100_v34_PixSeedFix__llpCombineSkim.root"};
+	// ==== skims_v54: older gogoGZ signal grid ====
+	pathPrefix = "root://cmseos.fnal.gov//store/user/lpcsusylep/malazaro/KUCMSSkims/skims_v54/";
+	MasterDict["gogoGZ"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p001__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p01__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct3p0__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                        pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p5__SVHPM100_FullMini_v38__rjrskim.root"};
 
-	MasterDict["MET23"] = {pathPrefix+"JetMET0_Run2023B-19Dec2023-v1__SVHPM100_v34_PixSeedFix__llpCombineSkim.root",
-	                       pathPrefix+"JetMET0_Run2023C-19Dec2023-v1__SVHPM100_v34_PixSeedFix__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2023D-19Dec2023-v1__SVHPM100_v34_PixSeedFix__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2023B-19Dec2023-v1__SVHPM100_v34_PixSeedFix__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2023C-19Dec2023-v1__SVHPM100_v34_PixSeedFix__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2023D-19Dec2023-v1__SVHPM100_v34_PixSeedFix__llpCombineSkim.root"};
+	MasterDict["gogoGZ1"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p01__SVHPM100_FullMini_v38__rjrskim.root"};
 
-	MasterDict["MET24"] = {pathPrefix+"JetMET0_Run2024C-MINIv6NANOv15-v1__SVHPM100_v34__llpCombineSkim.root",
-	                       pathPrefix+"JetMET0_Run2024D-MINIv6NANOv15-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2024E-MINIv6NANOv15-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2024F-MINIv6NANOv15-v2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2024G-MINIv6NANOv15-v2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2024H-MINIv6NANOv15-v2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2024I-MINIv6NANOv15-v2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2024I-MINIv6NANOv15_v2-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024C-MINIv6NANOv15-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024D-MINIv6NANOv15-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024E-MINIv6NANOv15-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024F-MINIv6NANOv15-v2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024G-MINIv6NANOv15-v2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024H-MINIv6NANOv15-v2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024I-MINIv6NANOv15-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2024I-MINIv6NANOv15_v2-v2__SVHPM100_v34__llpCombineSkim.root"};
-	
-	MasterDict["MET25"] = {pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025C__SVHPM100_v34__llpCombineSkim.root",
-	                       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025Cv1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025Cv2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025E__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025F__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET0_Run2025Fv2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET1_Run2025Cv1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"kucmsntuple_JetMET_R25_SVHPM100_v34_JetMET1_Run2025Cv2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET0_Run2025D-PromptReco-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2025D-PromptReco-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2025E-PromptReco-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2025F-PromptReco-v1__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2025Fv2__SVHPM100_v34__llpCombineSkim.root",
-			       pathPrefix+"JetMET1_Run2025G-PromptReco-v1__SVHPM100_v34__llpCombineSkim.root"};
-	
+	MasterDict["gogoGZ10"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p1__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p1__SVHPM100_FullMini_v38__rjrskim.root"};
+
+	MasterDict["gogoGZ50"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-500_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-1600_mN1-1000_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2100_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2200_mN1-2150_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2150_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2300_mN2-2250_mN1-2200_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-1200_mN1-500_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1000_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2000_mN1-1500_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2300_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2400_mN1-2350_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2350_ct0p5__SVHPM100_FullMini_v38__rjrskim.root",
+	                          pathPrefix+"gogoGZ_mGl-2500_mN2-2450_mN1-2400_ct0p5__SVHPM100_FullMini_v38__rjrskim.root"};
+
+	MasterDict["gogoGZ300"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct3p0__SVHPM100_FullMini_v38__rjrskim.root"};
+
+	MasterDict["gogoGZ0.1"] = {pathPrefix+"gogoGZ_mGl-2300_mN2-1300_mN1-1000_ct0p001__SVHPM100_FullMini_v38__rjrskim.root"};
+
 	pathPrefix = "root://cmseos.fnal.gov//store/user/lpcsusylep/malazaro/KUCMSSkims/skims_v49/";
 	MasterDict["Wjets"] = {pathPrefix+"WJets_R18_SVIPM100_MiniAOD_v34_WJetsToLNu_HT-100To200_TuneCP5_13TeV-madgraphMLM-pythia8_rjrskim.root",
 				pathPrefix+"WJets_R18_SVIPM100_MiniAOD_v34_WJetsToLNu_HT-1200To2500_TuneCP5_13TeV-madgraphMLM-pythia8_rjrskim.root",
@@ -328,8 +280,15 @@ SampleTool::SampleTool(){
 				pathPrefix+"SMS_SVIPM100_v31_sqsqG_AODSIM_mGl-2000_mN2-300_mN1-100_ct0p1_rjrskim_v43.root",
 				pathPrefix+"SMS_SVIPM100_v31_sqsqG_AODSIM_mGl-2150_mN2-1950_mN1-100_ct0p1_rjrskim_v43.root",
 				pathPrefix+"SMS_SVIPM100_v31_sqsqG_AODSIM_mGl-2150_mN2-300_mN1-100_ct0p1_rjrskim_v43.root"};
- 
 
+	pathPrefix = "root://cmseos.fnal.gov//store/user/lpcsusylep/malazaro/KUCMSSkims/skims_v55/";
+	MasterDict["splitSUSY3TeVhighDM_18"] = {pathPrefix+"splitSUSY_M3000_100_ctau1p0_2018__SVHPM100_FullMini_v38__rjrskim.root",
+	                                        pathPrefix+"splitSUSY_M3000_100_ctau100p0_2018__SVHPM100_FullMini_v38__rjrskim.root",
+						pathPrefix+"splitSUSY_M3000_100_ctau1000p0_2018__SVHPM100_FullMini_v38__rjrskim.root"};
+	
+	MasterDict["splitSUSY3TeVhighDM_24"] = {pathPrefix+"splitSUSY_M3000_100_ctau1p0_2024__SVHPM100_FullMini_v38__rjrskim.root",
+                                                pathPrefix+"splitSUSY_M3000_100_ctau100p0_2024__SVHPM100_FullMini_v38__rjrskim.root",
+                                                pathPrefix+"splitSUSY_M3000_100_ctau1000p0_2024__SVHPM100_FullMini_v38__rjrskim.root"};
 
 }
 void SampleTool::LoadBkgs( stringlist& bkglist ){
