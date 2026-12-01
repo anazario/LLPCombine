@@ -176,14 +176,32 @@ inline std::vector<std::string> BFTool::SplitString(const std::string& str,const
 				mn1 = SplitString(tok, "-")[1];
 			else if(tok.rfind("ct", 0) == 0)
 				ctau = NormalizeCtauToken(tok);
-			// N2ctau-300cm: value already in cm
+			// N2ctau-300cm, N2ctau-0p1cm: value already in cm; a decimal is tagged as CtauToTag does (0.1 -> 0p1)
 			else if(tok.rfind("N2ctau-", 0) == 0){
 				std::string val = tok.substr(7);
 				if(val.size() > 2 && val.compare(val.size()-2, 2, "cm") == 0)
 					val = val.substr(0, val.size()-2);
-				if(val.empty() || !std::all_of(val.begin(), val.end(), [](unsigned char c){ return std::isdigit(c); }))
+				auto all_digits = [](const std::string& s){
+					return !s.empty() && std::all_of(s.begin(), s.end(), [](unsigned char c){ return std::isdigit(c); });
+				};
+				size_t p = val.find('p');
+				std::string whole = val.substr(0, p);
+				std::string frac = p == std::string::npos ? "" : val.substr(p + 1);
+				if(!all_digits(whole) || (p != std::string::npos && !all_digits(frac)))
 					throw std::invalid_argument("Could not parse ctau token: " + tok);
-				ctau = val;
+				if(p == std::string::npos)
+					ctau = val;
+				else{
+					double cm = std::stod(whole + "." + frac);
+					if(cm == std::floor(cm))
+						ctau = std::to_string(static_cast<long long>(cm));
+					else{
+						std::ostringstream oss;
+						oss << cm;
+						ctau = oss.str();
+						std::replace(ctau.begin(), ctau.end(), '.', 'p');
+					}
+				}
 			}
 		}
 

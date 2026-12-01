@@ -24,7 +24,8 @@ inline const std::map<std::string, YearInfo>& Years() {
         {"22", {"Run3", 34.12}},
         {"23", {"Run3", 28.27}},
         {"24", {"Run3", 109.82}},
-        {"25", {"Run3", 113.67}}
+        {"25", {"Run3", 113.67}},
+        {"26", {"Run3", 28.06}}
     };
     return years;
 }

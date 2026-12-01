@@ -58,8 +58,7 @@ def GetMasses( signalString ):
     mgo = float(splitSignal[0])
     mn2 = float(splitSignal[1])
     mn1 = float(splitSignal[2])
-    ctau = splitSignal[3]
-    ctau = float(ctau)
+    ctau = float(splitSignal[3].replace("p", "."))   # 0p1 -> 0.1 cm
     return [mgo,mn2,mn1,ctau]
 
 def ReadLimits( inputfilename ):
